@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torres de Enfriamiento | AERO DUBA</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#021B79', // Azul Rey/Marino
+                            secondary: '#0060C5', // Azul Medio
+                            accent: '#FBC200',  // Dorado/Amarillo
+                            cta: '#D6740B',     // Naranja Oscuro
+                            dark: '#333333',    // Gris oscuro texto
+                            gray: '#555555',    // Gris medio texto
+                            light: '#F8F9FA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-sans text-brand-dark bg-white antialiased flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-brand-primary text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo principal -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <a href="index.html">
+                        <img src="./Images/Logo_AeroDuba.png" alt="Aero Duba Logo"
+                            class="h-14 w-auto bg-white p-1 rounded shadow" />
+                    </a>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-8 relative">
+                    <a href="index.html#inicio"
+                        class="nav-link text-gray-200 hover:text-white transition-colors py-2 relative">Inicio</a>
+                    <a href="index.html#nosotros" class="nav-link text-gray-200 hover:text-white transition-colors py-2 relative">Nosotros</a>
+                    <a href="index.html#servicios"
+                        class="nav-link active text-white font-semibold transition-colors py-2 relative border-b-2 border-brand-accent">Servicios</a>
+                    <a href="index.html#clientes"
+                        class="nav-link text-gray-200 hover:text-white transition-colors py-2 relative">Clientes</a>
+                    <a href="index.html#contacto"
+                        class="nav-link text-gray-200 hover:text-white transition-colors py-2 relative">Contacto</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn"
+                        class="p-2 min-h-[44px] min-w-[44px] rounded-md text-gray-200 hover:text-white hover:bg-brand-secondary focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white flex justify-center items-center">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-secondary shadow-inner">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html#inicio"
+                    class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-brand-primary min-h-[44px] flex items-center">Inicio</a>
+                <a href="index.html#nosotros"
+                    class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-brand-primary min-h-[44px] flex items-center">Nosotros</a>
+                <a href="index.html#servicios"
+                    class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium text-brand-accent bg-brand-primary min-h-[44px] flex items-center border-l-4 border-brand-accent">Servicios</a>
+                <a href="index.html#clientes"
+                    class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-brand-primary min-h-[44px] flex items-center">Clientes</a>
+                <a href="index.html#contacto"
+                    class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-brand-primary min-h-[44px] flex items-center">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="relative py-20 bg-brand-primary min-h-[40vh] flex items-center">
+            <img src="./Images/torres_header.png" alt="Torres de Enfriamiento" class="absolute inset-0 w-full h-full object-cover opacity-30" />
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-primary to-transparent opacity-90"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white w-full">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Torres de Enfriamiento</h1>
+                <p class="text-xl max-w-2xl text-gray-200">Fabricación, reparación y suministro de refacciones para torres de enfriamiento industriales.</p>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section class="py-16 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="space-y-12">
+                    
+                    <!-- Feature 1 -->
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 bg-brand-accent rounded-xl flex items-center justify-center text-brand-primary text-3xl shadow-lg">
+                            <i class="fa-solid fa-industry"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-brand-primary mb-3">Fabricación de torres de enfriamiento</h3>
+                            <p class="text-lg text-brand-gray">
+                                Manejamos diversos materiales de acuerdo a las necesidades del cliente, asegurando durabilidad, resistencia y el mejor desempeño térmico.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 bg-brand-accent rounded-xl flex items-center justify-center text-brand-primary text-3xl shadow-lg">
+                            <i class="fa-solid fa-wrench"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-brand-primary mb-3">Reparación de equipos</h3>
+                            <p class="text-lg text-brand-gray">
+                                Brindamos mantenimiento y reparación de equipos de todas las marcas y modelos para prolongar su vida útil y eficiencia.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="flex flex-col md:flex-row gap-8 items-start">
+                        <div class="flex-shrink-0 w-16 h-16 bg-brand-accent rounded-xl flex items-center justify-center text-brand-primary text-3xl shadow-lg">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-brand-primary mb-3">Suministro de refacciones</h3>
+                            <p class="text-lg text-brand-gray">
+                                Proveemos refacciones originales y equivalentes de alta calidad: Relleno, eliminador de rocío, espreas, louvers y más componentes esenciales.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-16 bg-gray-50 p-8 rounded-xl border border-gray-200 text-center">
+                    <h4 class="text-xl font-bold text-brand-dark mb-4">¿Requieres mantenimiento para tu torre de enfriamiento?</h4>
+                    <a href="index.html#contacto" class="inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-bold rounded-md text-brand-primary bg-brand-accent hover:bg-yellow-500 transition-colors">
+                        Solicitar Asesoría
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="./Images/Logo_AeroDuba.png" alt="Aero Duba Logo"
+                            class="h-16 w-auto bg-white p-1 flex-shrink-0 rounded shadow" />
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Líderes en soluciones industriales enfocadas en la eficiencia energética y seguridad ambiental,
+                        proveyendo excelencia a la industria Nacional.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Enlaces Rápidos</h4>
+                    <ul class="space-y-3 test-sm">
+                        <li><a href="index.html#inicio" class="hover:text-brand-accent transition-colors">Inicio</a></li>
+                        <li><a href="index.html#nosotros" class="hover:text-brand-accent transition-colors">Nosotros</a></li>
+                        <li><a href="index.html#servicios" class="hover:text-brand-accent transition-colors">Servicios</a></li>
+                        <li><a href="index.html#contacto" class="hover:text-brand-accent transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Servicios</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="torres-enfriamiento.html" class="hover:text-brand-accent transition-colors text-brand-accent">Torres de Enfriamiento</a></li>
+                        <li><a href="calderas.html" class="hover:text-brand-accent transition-colors">Calderas Industriales</a></li>
+                        <li><a href="obra-civil.html" class="hover:text-brand-accent transition-colors">Obra Civil Especializada</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Conecta con Nosotros</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-accent hover:text-gray-900 transition-colors"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-accent hover:text-gray-900 transition-colors"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-accent hover:text-gray-900 transition-colors"><i class="fa-brands fa-x-twitter text-sm"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex justify-center items-center text-sm text-gray-500">
+                <p>&copy; 2026 AERO DUBA S.A. de C.V. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

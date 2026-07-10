@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AERO DUBA S.A. de C.V. | Soluciones Industriales</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#021B79', // Azul Rey/Marino
+                            secondary: '#0060C5', // Azul Medio
+                            accent: '#FBC200',  // Dorado/Amarillo
+                            cta: '#D6740B',     // Naranja Oscuro
+                            dark: '#333333',    // Gris oscuro texto
+                            gray: '#555555',    // Gris medio texto
+                            light: '#F8F9FA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Active Link Indicator */
+        .nav-link.active {
+            color: #FBC200;
+            /* accent */
+            font-weight: 600;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: #FBC200;
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-brand-dark bg-white antialiased flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-brand-primary text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo principal -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <img src="./Images/Logo_AeroDuba.png" alt="Aero Duba Logo"
+                        class="h-14 w-auto bg-white p-1 rounded shadow" />
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-8 relative">
+                    <a href="#inicio"
+                        class="nav-link active text-gray-200 hover:text-white transition-colors py-2 relative">Inicio</a>
+                    <a href="#nosotros" class="nav-link text-white py-2 relative">Nosotros</a>
+                    <a href="#servicios"
+                        class="nav-link text-gray-200 hover:text-white transition-colors py-2 relative">Servicios</a>
+                    <a href="#clientes"
+                        class="nav-link text-gray-200 hover:text-white transition-colors py-2 relative">Clientes</a>
+                    <a href="#contacto"
+                        class="nav-link text-gray-200 hover:text-white transition-colors py-2 relative">Contacto</a>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn"
+                        class="p-2 min-h-[44px] min-w-[44px] rounded-md text-gray-200 hover:text-white hover:bg-brand-secondary focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white flex justify-center items-center">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-secondary shadow-inner">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio"
+                    class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium text-brand-accent bg-brand-primary min-h-[44px] flex items-center border-l-4 border-brand-accent">Inicio</a>
+                <a href="#nosotros"
+                    class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-brand-primary min-h-[44px] flex items-center">Nosotros</a>
+                <a href="#servicios"
+                    class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-brand-primary min-h-[44px] flex items-center">Servicios</a>
+                <a href="#clientes"
+                    class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-brand-primary min-h-[44px] flex items-center">Clientes</a>
+                <a href="#contacto"
+                    class="mobile-nav-link block px-3 py-3 rounded-md text-base font-medium text-white hover:bg-brand-primary min-h-[44px] flex items-center">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+
+    <main class="flex-grow">
+        <!-- Hero Slider Section -->
+        <section id="inicio" class="relative h-[80vh] min-h-[600px] overflow-hidden bg-brand-primary">
+            <!-- Carousel Container -->
+            <div id="hero-carousel" class="absolute inset-0 w-full h-full">
+                <!-- Slide 1 -->
+                <div class="carousel-slide absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out opacity-100">
+                    <img src="./Images/Calderas.png" alt="Calderas" class="w-full h-full object-cover opacity-60" />
+                    <div class="absolute inset-0 bg-black/40"></div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-slide absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out opacity-0">
+                    <img src="./Images/Torres_Enfriamiento.png" alt="Torres de Enfriamiento" class="w-full h-full object-cover opacity-60" />
+                    <div class="absolute inset-0 bg-black/40"></div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-slide absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out opacity-0">
+                    <img src="./Images/Mano_Obra.png" alt="Obra Civil" class="w-full h-full object-cover opacity-60" />
+                    <div class="absolute inset-0 bg-black/40"></div>
+                </div>
+            </div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-start">
+                <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-tight mb-6 max-w-3xl drop-shadow-lg">
+                    Eficiencia y seguridad industrial a otro nivel.
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-200 mb-10 max-w-2xl drop-shadow-md">
+                    Soluciones integrales de máxima eficiencia, seguridad y cuidado ambiental para la industria.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contacto"
+                        class="inline-flex justify-center items-center px-8 py-4 border border-transparent text-lg font-bold rounded-md text-white bg-brand-accent hover:bg-yellow-500 text-brand-primary hover:shadow-lg transition-all min-w-[44px] min-h-[44px]">
+                        Contáctanos
+                    </a>
+                    <a href="#servicios"
+                        class="inline-flex justify-center items-center px-8 py-4 border-2 border-brand-accent text-lg font-bold rounded-md text-brand-accent bg-transparent hover:bg-brand-accent hover:text-brand-primary transition-all min-w-[44px] min-h-[44px]">
+                        Nuestros Servicios
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Slider Controls -->
+            <div class="absolute bottom-8 left-0 right-0 flex justify-center gap-3 z-20">
+                <button class="carousel-dot w-4 h-4 rounded-full bg-brand-accent transition-colors"></button>
+                <button class="carousel-dot w-4 h-4 rounded-full bg-white/50 hover:bg-white transition-colors"></button>
+                <button class="carousel-dot w-4 h-4 rounded-full bg-white/50 hover:bg-white transition-colors"></button>
+            </div>
+        </section>
+
+        <!-- Nosotros Section -->
+        <section id="nosotros" class="py-20 md:py-28 bg-white relative scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold text-brand-primary mb-6">Nosotros</h2>
+                    <div class="h-1 w-20 bg-brand-accent mx-auto rounded mb-10"></div>
+                    <p class="text-lg md:text-xl text-brand-gray leading-relaxed text-justify">
+                        <strong class="text-brand-primary">AERO DUBA S.A DE C.V.</strong> es una empresa que ofrece integralmente productos y servicios de la mejor calidad para la industria buscando la máxima eficiencia teniendo como pilar principal la seguridad y el cuidado del medio ambiente.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servicios" class="py-20 bg-brand-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-brand-primary mb-4">Principales Servicios</h2>
+                    <div class="h-1 w-20 bg-brand-accent mx-auto rounded"></div>
+                    <p class="mt-6 text-lg text-brand-gray">
+                        Especialistas en infraestructura industrial, fabricación y mantenimiento preventivo y
+                        correctivo.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <!-- Card 1 -->
+                    <article
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full border border-gray-100">
+                        <div class="h-48 relative bg-gray-200">
+                            <img src="./Images/Torres_Enfriamiento.png" alt="Torres de Enfriamiento"
+                                class="w-full h-full object-cover" />
+                            <!-- Icon overlay -->
+                            <div
+                                class="absolute -bottom-6 right-6 bg-brand-accent text-brand-primary w-12 h-12 rounded-full flex items-center justify-center shadow-lg border-4 border-white">
+                                <i class="fa-solid fa-fan"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-bold text-brand-primary mb-3">Torres de Enfriamiento</h3>
+                            <p class="text-brand-gray mb-4 flex-grow text-sm leading-relaxed">
+                                Diseño, fabricación, instalación y mantenimiento de torres de enfriamiento industriales
+                                con los más altos estándares de calidad.
+                            </p>
+                            <a href="torres-enfriamiento.html"
+                                class="text-brand-secondary font-semibold hover:text-brand-primary inline-flex items-center transition-colors min-h-[44px]">
+                                Saber más <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full border border-gray-100">
+                        <div class="h-48 relative bg-brand-primary">
+                            <img src="./Images/Calderas.png" alt="Calderas"
+                                class="w-full h-full object-cover opacity-90" />
+                            <div
+                                class="absolute -bottom-6 right-6 bg-brand-accent text-brand-primary w-12 h-12 rounded-full flex items-center justify-center shadow-lg border-4 border-white">
+                                <i class="fa-solid fa-fire-burner"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-bold text-brand-primary mb-3">Calderas</h3>
+                            <p class="text-brand-gray mb-4 flex-grow text-sm leading-relaxed">
+                                Servicios integrales para calderas, mantenimiento preventivo y correctivo para asegurar
+                                máxima eficiencia energética.
+                            </p>
+                            <a href="calderas.html"
+                                class="text-brand-secondary font-semibold hover:text-brand-primary inline-flex items-center transition-colors min-h-[44px]">
+                                Saber más <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article
+                        class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col h-full border border-gray-100">
+                        <div class="h-48 relative bg-gray-200">
+                            <img src="./Images/Mano_Obra.png" alt="Obra Civil" class="w-full h-full object-cover" />
+                            <div
+                                class="absolute -bottom-6 right-6 bg-brand-accent text-brand-primary w-12 h-12 rounded-full flex items-center justify-center shadow-lg border-4 border-white">
+                                <i class="fa-solid fa-trowel-bricks"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h3 class="text-xl font-bold text-brand-primary mb-3">Obra Civil</h3>
+                            <p class="text-brand-gray mb-4 flex-grow text-sm leading-relaxed">
+                                Construcción civil especializada para entornos industriales, cumpliendo estrictas
+                                normativas de seguridad y normatividad.
+                            </p>
+                            <a href="obra-civil.html"
+                                class="text-brand-secondary font-semibold hover:text-brand-primary inline-flex items-center transition-colors min-h-[44px]">
+                                Saber más <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Clientes Section -->
+        <section id="clientes" class="py-20 bg-gray-50 border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-primary mb-4">Nuestros Clientes</h2>
+                <div class="h-1 w-20 bg-brand-accent mx-auto rounded mb-12"></div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center opacity-70">
+                    <div class="p-4 grayscale hover:grayscale-0 transition-all duration-300">
+                        <i class="fa-solid fa-building-user text-5xl text-brand-accent mb-2"></i>
+                        <p class="font-bold text-brand-dark">Industrias del Norte</p>
+                    </div>
+                    <div class="p-4 grayscale hover:grayscale-0 transition-all duration-300">
+                        <i class="fa-solid fa-industry text-5xl text-brand-accent mb-2"></i>
+                        <p class="font-bold text-brand-dark">Manufacturas Globales</p>
+                    </div>
+                    <div class="p-4 grayscale hover:grayscale-0 transition-all duration-300">
+                        <i class="fa-solid fa-seedling text-5xl text-brand-accent mb-2"></i>
+                        <p class="font-bold text-brand-dark">Eco Energía</p>
+                    </div>
+                    <div class="p-4 grayscale hover:grayscale-0 transition-all duration-300">
+                        <i class="fa-solid fa-helmet-safety text-5xl text-brand-accent mb-2"></i>
+                        <p class="font-bold text-brand-dark">Constructora ABC</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section id="contacto" class="py-20 bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-brand-primary rounded-2xl shadow-2xl overflow-hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2">
+                        <!-- Info Contacto -->
+                        <div class="p-8 md:p-12 text-white flex flex-col justify-center">
+                            <h3 class="text-2xl font-bold mb-4">¿Hablamos sobre tu próximo proyecto?</h3>
+                            <p class="text-blue-200 mb-8 font-light">Déjanos tus datos y un especialista de AERO DUBA se
+                                pondrá en contacto contigo a la brevedad.</p>
+
+                            <div class="space-y-6">
+                                <div class="flex items-start gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-brand-accent text-brand-primary flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-location-dot text-brand-accent"></i>
+                                    </div>
+                                    <span class="mt-2 text-sm">Coatzacoalcos, Veracruz,<br>República Mexicana</span>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-brand-accent text-brand-primary flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-envelope text-brand-accent"></i>
+                                    </div>
+                                    <a href="mailto:contacto@aeroduba.com"
+                                        class="hover:text-brand-accent transition-colors min-h-[44px] flex items-center text-sm">contacto@aeroduba.com</a>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-brand-accent text-brand-primary flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-phone text-brand-accent"></i>
+                                    </div>
+                                    <a href="tel:+525555555555"
+                                        class="hover:text-brand-accent transition-colors min-h-[44px] flex items-center text-sm">+52
+                                        (55) 5555-5555</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Formulario -->
+                        <div class="bg-gray-50 p-8 md:p-12">
+                            <form id="contactForm" class="space-y-5">
+                                <div>
+                                    <label for="name" class="block text-sm font-semibold text-brand-dark mb-1">Nombre
+                                        completo</label>
+                                    <input type="text" id="name" name="name" required
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-secondary focus:border-brand-secondary transition-colors"
+                                        placeholder="Tu nombre">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-semibold text-brand-dark mb-1">Correo
+                                        electrónico</label>
+                                    <input type="email" id="email" name="email" required
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-secondary focus:border-brand-secondary transition-colors"
+                                        placeholder="tu@correo.com">
+                                </div>
+                                <div>
+                                    <label for="message"
+                                        class="block text-sm font-semibold text-brand-dark mb-1">Mensaje o
+                                        requerimiento</label>
+                                    <textarea id="message" name="message" rows="4" required
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-secondary focus:border-brand-secondary transition-colors resize-none"
+                                        placeholder="¿Cómo podemos ayudarte?"></textarea>
+                                </div>
+                                <button type="submit"
+                                    class="w-full flex justify-center py-4 px-4 border border-transparent rounded-md shadow-sm text-base font-bold text-white bg-brand-accent hover:bg-yellow-500 text-brand-primary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500 transition-colors min-h-[44px]">
+                                    Enviar Mensaje
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <!-- Logo Footer -->
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="./Images/Logo_AeroDuba.png" alt="Aero Duba Logo"
+                            class="h-16 w-auto bg-white p-1 flex-shrink-0 rounded shadow" />
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Líderes en soluciones industriales enfocadas en la eficiencia energética y seguridad ambiental,
+                        proveyendo excelencia a la industria Nacional.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Enlaces Rápidos</h4>
+                    <ul class="space-y-3 test-sm">
+                        <li><a href="#"
+                                class="hover:text-brand-accent transition-colors min-h-[44px] flex items-center">Inicio</a>
+                        </li>
+                        <li><a href="#nosotros"
+                                class="hover:text-brand-accent transition-colors min-h-[44px] flex items-center text-brand-accent">Nosotros</a>
+                        </li>
+                        <li><a href="#servicios"
+                                class="hover:text-brand-accent transition-colors min-h-[44px] flex items-center">Servicios</a>
+                        </li>
+                        <li><a href="#contacto"
+                                class="hover:text-brand-accent transition-colors min-h-[44px] flex items-center">Contacto</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Servicios</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="torres-enfriamiento.html"
+                                class="hover:text-brand-accent transition-colors min-h-[44px] flex items-center">Torres
+                                de Enfriamiento</a></li>
+                        <li><a href="calderas.html"
+                                class="hover:text-brand-accent transition-colors min-h-[44px] flex items-center">Calderas
+                                Industriales</a></li>
+                        <li><a href="obra-civil.html"
+                                class="hover:text-brand-accent transition-colors min-h-[44px] flex items-center">Obra
+                                Civil Especializada</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-6">Conecta con Nosotros</h4>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-accent hover:text-gray-900 transition-colors"
+                            aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f text-lg"></i>
+                        </a>
+                        <a href="#"
+                            class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-accent hover:text-gray-900 transition-colors"
+                            aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in text-lg"></i>
+                        </a>
+                        <a href="#"
+                            class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-accent hover:text-gray-900 transition-colors"
+                            aria-label="Twitter">
+                            <i class="fa-brands fa-x-twitter text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p class="text-center md:text-left mb-4 md:mb-0">&copy; 2026 AERO DUBA S.A. de C.V. Todos los derechos
+                    reservados.</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#" class="hover:text-white transition-colors min-h-[44px] flex items-center">Aviso de
+                        Privacidad</a>
+                    <span class="hidden md:flex items-center min-h-[44px]">|</span>
+                    <a href="#" class="hover:text-white transition-colors min-h-[44px] flex items-center">Términos y
+                        Condiciones</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Mobile Menu Toggle - Interacción clara y responsiva
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            const isExpanded = !menu.classList.contains('hidden');
+            btn.setAttribute('aria-expanded', isExpanded);
+        });
+
+        // 2. Client-side Validation and Sanitization
+        const form = document.getElementById('contactForm');
+
+        /**
+         * Prevención básica de XSS.
+         * Convierte los caracteres HTML especiales en entidades para que el navegador 
+         * los interprete como texto plano y no como código ejecutable si se renderizan luego mediante JS.
+         */
+        function sanitizeHTML(str) {
+            if (!str) return '';
+            const temp = document.createElement('div');
+            temp.textContent = str;
+            return temp.innerHTML;
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // Evitamos que la página se recargue por defecto
+
+            const rawName = document.getElementById('name').value;
+            const rawEmail = document.getElementById('email').value;
+            const rawMessage = document.getElementById('message').value;
+
+            // Sanitizamos y preparamos variables (simulación de procesado)
+            const sanitizedData = {
+                name: sanitizeHTML(rawName),
+                email: sanitizeHTML(rawEmail),
+                message: sanitizeHTML(rawMessage)
+            };
+
+            console.log('Sanitized Payload ready for API:', sanitizedData);
+
+            // Feedback visual para el usuario
+            alert('¡Gracias por tu mensaje! Validación y sanitización (simulada) exitosa.');
+            form.reset();
+        });
+
+        // 3. Carousel Slider
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentSlide = 0;
+        const slideInterval = 5000; // 5 seconds
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.remove('opacity-0');
+                    slide.classList.add('opacity-100', 'z-10');
+                } else {
+                    slide.classList.add('opacity-0');
+                    slide.classList.remove('opacity-100', 'z-10');
+                }
+            });
+            dots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.add('bg-brand-accent');
+                    dot.classList.remove('bg-white/50');
+                } else {
+                    dot.classList.remove('bg-brand-accent');
+                    dot.classList.add('bg-white/50');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        let slideTimer = setInterval(nextSlide, slideInterval);
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                clearInterval(slideTimer);
+                currentSlide = index;
+                showSlide(currentSlide);
+                slideTimer = setInterval(nextSlide, slideInterval);
+            });
+        });
+
+        // 4. ScrollSpy Logic
+        const sections = document.querySelectorAll('section[id], header');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function updateNav() {
+            let current = '';
+            
+            // Si estamos al principio de la página, marcar inicio (por si el header no detecta el hero bien)
+            if (window.scrollY < 100) {
+                current = 'inicio';
+            } else {
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+            }
+
+            // Desktop Nav
+            navLinks.forEach(link => {
+                link.classList.remove('active', 'text-white');
+                link.classList.add('text-gray-200');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active', 'text-white');
+                    link.classList.remove('text-gray-200');
+                }
+            });
+
+            // Mobile Nav
+            mobileNavLinks.forEach(link => {
+                link.classList.remove('text-brand-accent', 'bg-brand-primary', 'border-l-4');
+                link.classList.add('text-white');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-brand-accent', 'bg-brand-primary', 'border-l-4');
+                    link.classList.remove('text-white');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateNav);
+        // Inicializar ScrollSpy
+        updateNav();
+    </script>
+</body>
+
+</html>
